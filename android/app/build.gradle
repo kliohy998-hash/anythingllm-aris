@@ -13,6 +13,8 @@ apply from: "../../node_modules/react-native-config/android/dotenv.gradle"
  * By default you don't need to apply any configuration, just uncomment the lines you need.
  */
 react {
+    // Aris: bundle JS into debug APK when FORCE_BUNDLING is set (standalone, no Metro)
+    debuggableVariants = System.getenv("FORCE_BUNDLING") ? [] : ["debug"]
     autolinkLibrariesWithApp()
 }
 
@@ -44,8 +46,8 @@ android {
         applicationId "com.anythingllm"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 94
-        versionName "1.4.0"
+        versionCode 95
+        versionName "1.4.0-aris1"
         ndk {
             // arm64 only unless asked otherwise, eg. -PreactNativeArchitectures=x86_64 to run natively on an emulator
             abiFilters(*(project.findProperty("reactNativeArchitectures") ?: "arm64-v8a").split(","))
